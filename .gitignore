@@ -1,0 +1,80 @@
+# Repositório público: tudo é ignorado, exceto o que está liberado abaixo.
+# Para publicar um arquivo novo, acrescente uma regra com "!". Confira com: git status --ignored
+
+# 1. Ignora tudo
+/*
+
+# 2. Libera o código
+!/.gitignore
+!/README.md
+!/main.r
+
+!/functions/
+/functions/*
+!/functions/*.r
+
+!/dba/
+/dba/*
+!/dba/*.r
+
+!/analysis/
+/analysis/*
+!/analysis/*.r
+
+!/models/
+/models/*
+!/models/*.r
+
+# 3. Libera a apresentação: fontes do LaTeX e o PDF final, sem os auxiliares da compilação (que gravam caminhos da máquina)
+!/presentation/
+/presentation/*
+!/presentation/index.tex
+!/presentation/index.pdf
+
+!/presentation/preamble/
+/presentation/preamble/*
+!/presentation/preamble/*.tex
+
+!/presentation/slides/
+/presentation/slides/*
+!/presentation/slides/*.tex
+
+# 4. Libera as figuras e tabelas prontas, para a apresentação compilar sem as bases de dados
+!/output/
+/output/*
+!/output/*/
+/output/*/*
+!/output/*/*.png
+!/output/*/*.tex
+
+# 5. Nunca publicar, mesmo que uma regra acima seja ampliada por engano
+# Bases de dados (todas são públicas; as fontes estão nos scripts de dba/ e nos slides)
+/data/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.dbf
+*.shp
+*.shx
+*.zip
+*.rar
+*.rds
+*.[Rr][Dd]ata
+
+# Versão de 2022: contém dados em cache e caminhos da máquina
+/legado/
+
+# Credenciais e configurações pessoais
+.env*
+.Renviron
+*.pem
+*.key
+.Rhistory
+.Rproj.user/
+/.claude/
+/CLAUDE.md
+
+*.csv
+/queries
+/output

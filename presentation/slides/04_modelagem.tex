@@ -1,0 +1,89 @@
+\section{Modelagem}
+
+\begin{frame}
+    \frametitle{Densidade da Variável Resposta}
+
+    \figura{Modelagem/densidade_resposta.png}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Transformação de Box-Cox}
+
+    \figura[0.62]{Modelagem/box_cox.png}
+    \nota{Verossimilhança perfilada da regressão linear com as sete covariáveis.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Modelos}
+
+    \begin{itemize}
+        \item \textbf{CAR:} $\;\mathbf{y} \sim N\left(\mathbf{X}\boldsymbol\beta,\; \sigma^2(\mathbf{I} - \lambda \mathbf{W})^{-1}\right)$
+        \item \textbf{SAR:} $\;\mathbf{y} \sim N\left(\mathbf{X}\boldsymbol\beta,\; \sigma^2\left[(\mathbf{I} - \lambda \mathbf{W})^\top(\mathbf{I} - \lambda \mathbf{W})\right]^{-1}\right)$
+        \item \textbf{CAR Gama:} $\;y_i \mid u_i \sim \text{Gama}$, com $\log \mu_i = \mathbf{x}_i^\top\boldsymbol\beta + u_i$ e $\mathbf{u} \sim N\left(\mathbf{0},\; \tau^2(\mathbf{I} - \rho \mathbf{W})^{-1}\right)$
+    \end{itemize}
+    
+    \medskip
+    \nota{$\mathbf{W}$: matriz de vizinhança binária. O CAR e o SAR foram ajustados com a resposta original e com a transformação de Box-Cox. As covariáveis foram padronizadas, para que os efeitos sejam comparáveis.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Comparação dos Modelos}
+
+    \tabela{Modelagem/table_comparacao.tex}
+    \begin{itemize}
+        \item AIC sempre na escala da resposta original, com o jacobiano da transformação
+        \item Os modelos espaciais são muito melhores que o linear; a transformação reduz o AIC do CAR em \GanhoBoxCox{} pontos
+        \item Parâmetro espacial do CAR próximo do limite (\LimiteEspacial): dependência muito forte
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Diagnóstico dos Resíduos}
+
+    \tabela{Modelagem/table_residuos.tex}
+    \begin{itemize}
+        \item Resíduos dos modelos espaciais já descontada a correlação prevista por cada um
+        \item Os modelos espaciais eliminam a dependência que resta no modelo linear
+        \item A normalidade é rejeitada em todos, mesmo com a transformação
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Diagnóstico dos Resíduos}
+
+    \figura[0.6]{Modelagem/plot_residuos.png}
+    \nota{O desvio da normalidade está nas caudas, mais pesadas que as da normal. Com 853 municípios, o impacto sobre os testes dos coeficientes tende a ser pequeno.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{CAR Gama: Resíduos Usuais}
+
+    \figura[0.48]{Modelagem/car_gamma_diagnostico.png}
+    \nota{A tendência não indica, por si só, falha do modelo: cerca de \ParcelaEspacial\% da variância não explicada pelas covariáveis fica no efeito aleatório de cada município, e o encolhimento desse efeito deixa resíduos que crescem com o valor ajustado. O slide anterior usa resíduos sem esse problema.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Efeitos das Covariáveis}
+
+    \figura[0.6]{Modelagem/plot_efeitos.png}
+    \nota{Intervalos de confiança de 95\%. p.p.: pontos percentuais. Nos modelos com Box-Cox, efeito aproximado em torno de 1.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Efeitos das Covariáveis: CAR sem Transformação}
+
+    \tabela{Modelagem/table_coeficientes_car.tex}
+    \nota{Efeito: variação da resposta, em pontos percentuais do total de votos de 2018, associada ao aumento de um desvio padrão (d.p.) da covariável. Intercepto: variação esperada com todas as covariáveis na média, com valor-p para a hipótese de variação nula.}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Efeitos das Covariáveis: Todos os Modelos}
+
+    \tabela{Modelagem/table_coeficientes_modelos.tex}
+    \nota{Intercepto: variação esperada com todas as covariáveis na média, em p.p. Demais linhas: efeito de um desvio padrão, em p.p. * $p<0{,}05$; ** $p<0{,}01$; *** $p<0{,}001$.}
+    \medskip
+    \begin{itemize}
+        \item No município médio, o Bolsonaro \textbf{ganhou} votos (\InterceptoCAR{} p.p. no CAR): um efeito negativo significa ganhar menos, não necessariamente perder
+        \item Sem o efeito espacial, a escolarização pareceria significativa
+    \end{itemize}
+\end{frame}

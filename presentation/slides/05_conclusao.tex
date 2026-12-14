@@ -1,0 +1,32 @@
+\section{Conclusão}
+
+\begin{frame}
+    \frametitle{Conclusão}
+
+    \begin{itemize}
+        \item A variação dos votos do Bolsonaro tem forte dependência espacial (I de Moran de \MoranResposta), e ignorá-la altera as conclusões
+        \item Associadas a \textbf{menor} ganho de votos, em todos os modelos espaciais:
+        \begin{itemize}
+            \item Saneamento básico: $-$\EfeitoSB{} p.p. a cada \DesvioSB{} p.p. de cobertura, o efeito mais forte
+            \item IDHM: $-$\EfeitoIDHM{} p.p. por desvio padrão
+        \end{itemize}
+        \item Associados a \textbf{maior} ganho de votos:
+        \begin{itemize}
+            \item Auxílio emergencial por pessoa: $+$\EfeitoAuxilio{} p.p. por desvio padrão
+            \item Salário médio: $+$\EfeitoSalario{} p.p. por desvio padrão
+        \end{itemize}
+        \item Sem evidência de associação: crimes, escolarização e mortalidade infantil
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Limitações}
+
+    \begin{itemize}
+        \item Os efeitos são pequenos: no modelo linear, as covariáveis explicam \RQuadradoLinear\% da variação entre os municípios
+        \item Só o saneamento tem evidência forte; IDHM, salário e auxílio têm valores-p entre 0,01 e 0,05 e não resistiriam a uma correção para sete testes
+        \item São associações entre municípios: não mostram causa nem o comportamento de cada eleitor
+        \item A dependência espacial muito forte sugere fatores regionais não incluídos
+        \item As covariáveis são de anos diferentes (2010 a 2022)
+    \end{itemize}
+\end{frame}

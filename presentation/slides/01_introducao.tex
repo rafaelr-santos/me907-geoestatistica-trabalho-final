@@ -1,0 +1,81 @@
+\section{Introdução}
+
+\begin{frame}
+\frametitle{Objetivo}
+
+\begin{itemize}
+	\item Identificar fatores socioeconômicos que estejam associados à perda, ou ganho, de votos do Bolsonaro no 2° turno de 2022 em relação ao 2° turno de 2018, nos municípios de Minas Gerais
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+	\frametitle{Base de dados}
+	
+	\begin{itemize}
+		\item Apuração das urnas no 2° turno de 2018 e 2022
+		\begin{itemize}
+			\item https://dadosabertos.tse.jus.br/dataset/
+		\end{itemize}
+	\end{itemize}
+
+	\begin{itemize}
+		\item Censo do IBGE
+		\begin{itemize}
+			\item https://cidades.ibge.gov.br/brasil/mg/panorama
+		\end{itemize}
+	\end{itemize}
+
+	\begin{itemize}
+		\item Secretaria de Segurança Pública
+		\begin{itemize}
+			\item http://www.seguranca.mg.gov.br/2018-08-22-13-39-06/dados-abertos
+		\end{itemize}
+	\end{itemize}
+
+	\begin{itemize}
+		\item Acumulado de Auxílio Emergencial por Município
+		\begin{itemize}
+			\item https://portaldatransparencia.gov.br/beneficios
+		\end{itemize}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Base de Dados}
+	\begin{itemize}
+		\item IDHM: Índice de Desenvolvimento Humano Municipal (2010)
+		\item População estimada (2021)
+		\item Taxa de escolarização de 6 a 14 anos de idade (2010)
+		\item Mortalidade Infantil (2020)
+		\item Taxa de cobertura de saneamento básico (2010)
+		\item Salário médio mensal dos trabalhadores formais, em salários mínimos
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Base de Dados}
+	\begin{itemize}
+		\item Crimes Violentos (janeiro de 2018 a setembro de 2022): soma dos registros de Estupro Consumado; Estupro de Vulnerável Consumado; Estupro de Vulnerável Tentado; Estupro Tentado; Extorsão Consumado; Extorsão Tentada; Extorsão Mediante Sequestro Consumado; Homicídio Tentado; Roubo Consumado; Roubo Tentado; Sequestro e Cárcere Privado Consumado; Sequestro e Cárcere Privado Tentado e Homicídio Consumado.
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Variável Resposta}
+	\begin{itemize}
+		\item É o saldo de votos do Bolsonaro entre os dois 2° turnos, em proporção do total de votos do município em 2018 (incluindo brancos e nulos)
+		$$
+			\frac{\text{Total}_{2018} + (\text{Bolsonaro}_{2022} - \text{Bolsonaro}_{2018})}{\text{Total}_{2018}}
+		$$
+		\item Maior que 1: ganhou votos; menor que 1: perdeu votos
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Considerações}
+	\begin{itemize}
+		\item O tempo entre as variáveis não é exatamente comparável
+	\end{itemize}
+\end{frame}
+
+
